@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدول التمارين</title>
+
+<style>
+body {
+  font-family: Arial;
+  background:#0b0f17;
+  color:#fff;
+  padding:20px;
+}
+
+.exercise-row {
+  background:#141c2a;
+  padding:12px;
+  margin:10px 0;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+/* POPUP */
+.popup {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.popup-box {
+  background:#111a2a;
+  padding:16px;
+  border-radius:14px;
+  width:85%;
+  max-width:350px;
+  text-align:center;
+  position:relative;
+}
+
+.popup-box img {
+  width:100%;
+  border-radius:12px;
+  margin-top:10px;
+}
+
+.close {
+  position:absolute;
+  top:8px;
+  left:10px;
+  cursor:pointer;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>💪 جدول التمارين</h2>
+
+<!-- تمارين -->
+<div class="exercise-row" onclick="openPopup('Dead Bug')">Dead Bug</div>
+<div class="exercise-row" onclick="openPopup('Plank')">Plank</div>
+<div class="exercise-row" onclick="openPopup('Leg Raises')">Leg Raises</div>
+<div class="exercise-row" onclick="openPopup('Hip Thrust')">Hip Thrust</div>
+<div class="exercise-row" onclick="openPopup('Squat')">Squat</div>
+<div class="exercise-row" onclick="openPopup('Mountain Climbers')">Mountain Climbers</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup" onclick="closePopup()">
+  <div class="popup-box" onclick="event.stopPropagation()">
+    <div class="close" onclick="closePopup()">✖</div>
+    <h3 id="title"></h3>
+    <img id="img" src="">
+  </div>
+</div>
+
+<script>
+const images = {
+  "Dead Bug": "https://source.unsplash.com/600x400/?core,exercise",
+  "Plank": "https://source.unsplash.com/600x400/?plank,fitness",
+  "Leg Raises": "https://source.unsplash.com/600x400/?abs,workout",
+  "Hip Thrust": "https://source.unsplash.com/600x400/?hip-thrust,gym",
+  "Squat": "https://source.unsplash.com/600x400/?squat,gym",
+  "Mountain Climbers": "https://source.unsplash.com/600x400/?hiit,cardio"
+};
+
+function openPopup(name){
+  document.getElementById("popup").style.display="flex";
+  document.getElementById("title").innerText=name;
+  document.getElementById("img").src=images[name];
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
